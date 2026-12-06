@@ -15,12 +15,12 @@ data: bundled (data/test_100.pcd, 100x100 organized scan with ground-truth plane
 demo: pcextrpln (e=0.1) on the bundled 100x100 scan under GNU Octave 8.4 with Gpufit (GPU) and Cpufit (CPU) MEX, scored against GT labels with the paper's segcompeval (tcomp 0.8)
 run_command: docker build --progress=plain -t osrr/acschaefer__ppe:demo . && docker run --rm --gpus all --name osrr_ppe osrr/acschaefer__ppe:demo /opt/ppe_docker/run_demo.sh both
 result: success
-result_detail: test_100 scan: 30 planes extracted, 10/12 GT planes correctly segmented, 1 under-seg, 0 missed, 19 small noise planes; GPU (59.5 s) and CPU (130 s) results identical
+result_detail: "test_100 scan: 30 planes extracted, 10/12 GT planes correctly segmented, 1 under-seg, 0 missed, 19 small noise planes; GPU (59.5 s) and CPU (130 s) results identical"
 fixes: run MATLAB code in Octave with shims for pointCloud/pcread/optimoptions; build Cpufit/Gpufit + MEX by hand (upstream CMake needs MATLAB and calls undefined add_boost_test); -include cmath/cstring/limits for newer GCC; -fvisibility=hidden so Cpufit/Gpufit C++ symbols do not interpose; patch MEX copies so empty weights map to NULL (Octave mxGetPr on [] is non-NULL); explicit tic id in demo since cpufit.m resets tic
 image_size: 8.44 GB
 build_minutes: 13
 work_minutes: 50
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
