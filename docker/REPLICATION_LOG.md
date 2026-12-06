@@ -94,7 +94,8 @@ ground-truth planes are correctly segmented.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2019/repos/acschaefer__ppe
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/acschaefer__ppe.git
+cd acschaefer__ppe
 docker build --progress=plain -t osrr/acschaefer__ppe:demo .
 docker run --rm --gpus all --name osrr_ppe osrr/acschaefer__ppe:demo                              # GPU
 docker run --rm --name osrr_ppe osrr/acschaefer__ppe:demo /opt/ppe_docker/run_demo.sh cpu          # CPU only
