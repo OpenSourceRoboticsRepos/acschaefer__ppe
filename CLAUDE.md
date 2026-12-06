@@ -61,3 +61,10 @@ interpose otherwise); the MEX sources are copied and patched so an empty `weight
 becomes NULL (Octave's `mxGetPr([])` is non-NULL). `cpufit.m` calls `tic` internally, so time
 callers with `t0 = tic; toc(t0)`.
 Result on test_100.pcd (e = 0.1): 30 planes, 10/12 GT planes correct, identical on GPU (~60 s) and CPU (~130 s).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/acschaefer__ppe:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/acschaefer__ppe:demo osrr/acschaefer__ppe:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
